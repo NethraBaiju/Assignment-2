@@ -1,0 +1,19 @@
+def has_unique_chars(s: str) -> bool:
+   
+    if len(s) > 128:  
+        return False 
+
+    seen = [False] * 128
+
+    for char in s:
+        ascii_val = ord(char) 
+        if seen[ascii_val]:
+            return False 
+        seen[ascii_val] = True  
+
+    return True
+
+print(has_unique_chars("python"))    
+print(has_unique_chars("hello"))     
+print(has_unique_chars("abcABC123")) 
+print(has_unique_chars("aa"))  
